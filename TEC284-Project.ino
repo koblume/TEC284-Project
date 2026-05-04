@@ -45,21 +45,18 @@ void loop() {
   while(menuNum == 1){
     // Runs temperatureCheck() function to temperature on LCD display
     temperatureCheck();
-    //delay(1000);
     buttonCheck();
   }
   // Runs humidity function while the second menu is selected
   while(menuNum == 2){
     // Runs humidityCheck() function to humidity data on LCD display
     humidityCheck();
-    delay(1000);
     buttonCheck();
   }
   // Runs while the 3rd menu is selected by the user
   while(menuNum == 3){
     // Runs light sensor function to display light value on LCD display
     lightCheck();
-    delay(1000);
     // Checks button state using buttonCheck() function
     buttonCheck();
   }
@@ -68,7 +65,6 @@ void loop() {
     // Turns off the Grove Beginner Kit LED
     digitalWrite(4, LOW);
     instructions();
-    delay(1000);
     buttonCheck();
   }
 }
@@ -104,6 +100,7 @@ void buttonCheck(){
   // Adds a 3 second delay to avoid skipping multiple menus
   delay(3000);
   buttonState = digitalRead(6);
+  
   // Checks if button is currently pressed
   if(buttonState == HIGH){
     // Increments the menu value to switch to next sensor
@@ -115,12 +112,14 @@ void buttonCheck(){
 void temperatureCheck(){
   temperature = dht.readTemperature();
   temperature = (temperature * 9 / 5) + 32;
+
   // Checks if temperature is 73 degrees fahrenheit or higher
-  if (temperature >= 73){
+  if(temperature >= 73){
     // Sets RGB of backlight to red
     lcd.setRGB(255, 0, 0);
     // Checks if temperature is between 70 and 73 degrees fahrenheit
-  } else if (temperature >= 70 && temperature < 73){
+  } 
+  else if(temperature >= 70 && temperature < 73){
     // Sets RGB of backlight to green
     lcd.setRGB(0, 255, 0);
   }
@@ -197,7 +196,7 @@ void lightCheck(){
     // Changes the RGB display backlight to lower brightness
     lcd.setRGB(50, 50, 0);
   }
-  // If lumens is less than 50
+  // Runs if the room's lumens is less than 50
   else{
     // Turns on the Grove LED
     digitalWrite(4, HIGH);
